@@ -1,4 +1,4 @@
-import { useState, lazy, Suspense } from "react";
+import { lazy, Suspense } from "react";
 
 // A cena 3D (three.js) fica num arquivo separado: o texto aparece antes e a coluna entra quando carregar
 const Scene = lazy(() => import("./Scene.jsx"));
@@ -25,35 +25,6 @@ function Foto({ f, lado }) {
         <figcaption className="glass chip">{f.legenda}</figcaption>
       </div>
     </figure>
-  );
-}
-
-function Contato() {
-  const [f, setF] = useState({ nome: "", telefone: "", mensagem: "" });
-  const [st, setSt] = useState({ s: "idle" });
-  const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
-  async function enviar(e) {
-    e.preventDefault();
-    setSt({ s: "load" });
-    try {
-      const r = await fetch("/api/contato", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(f) });
-      const d = await r.json();
-      setSt(r.ok ? { s: "ok", wa: d.whatsapp } : { s: "erro", m: d.erro });
-    } catch { setSt({ s: "erro", m: "Não foi possível enviar. Chame no WhatsApp." }); }
-  }
-  if (st.s === "ok") return (
-    <div className="glass form"><h3>Recebemos seu contato</h3><p>Vamos responder para o número informado. Se preferir, fale agora pelo WhatsApp.</p>
-      <a className="btn" href={st.wa} target="_blank" rel="noreferrer">Abrir WhatsApp</a></div>
-  );
-  return (
-    <form className="glass form" onSubmit={enviar}>
-      <h3>Prefere que a gente ligue?</h3>
-      <label>Nome<input value={f.nome} onChange={set("nome")} required autoComplete="name" /></label>
-      <label>Telefone com DDD<input value={f.telefone} onChange={set("telefone")} required inputMode="tel" autoComplete="tel" /></label>
-      <label>Como podemos ajudar?<textarea rows="3" value={f.mensagem} onChange={set("mensagem")} /></label>
-      {st.s === "erro" && <p className="erro" role="alert">{st.m}</p>}
-      <button className="btn" disabled={st.s === "load"}>{st.s === "load" ? "Enviando" : "Pedir contato"}</button>
-    </form>
   );
 }
 
@@ -89,7 +60,7 @@ export default function App() {
 
         <section id="tratamentos" className="sec right">
           <Foto f={FOTOS.tratamentos} lado="esq" />
-          <div className="col">
+          <div className="col menor">
             <h2>O que tratamos</h2>
             {GRUPOS.map((g) => (
               <div key={g.t} className={"glass grupo " + g.c}>
@@ -101,7 +72,7 @@ export default function App() {
         </section>
 
         <section id="atendimento" className="sec left">
-          <div className="col">
+          <div className="col menor">
             <h2>Do primeiro contato à recuperação</h2>
             <ol className="etapas">
               {ETAPAS.map(([t, d], i) => (
@@ -114,7 +85,7 @@ export default function App() {
 
         <section className="sec right">
           <Foto f={FOTOS.estrutura} lado="esq" />
-          <div className="col">
+          <div className="col menor">
             <h2>Um centro integrado de reabilitação</h2>
             <div className="estrutura">
               {ESTRUTURA.map(([t, d]) => (<div key={t} className="glass"><h3>{t}</h3><p>{d}</p></div>))}
@@ -123,12 +94,11 @@ export default function App() {
         </section>
 
         <section id="contato" className="sec both">
-          <div className="col">
+          <div className="col menor">
             <h2>Venha nos visitar</h2>
             <p>Rua Inácio Karpinski, 495, Sala 2<br />Bonsucesso, Guarapuava PR, 85055-050</p>
             <p><a href="tel:+5542991315802">(42) 99131-5802</a></p>
             <dl className="glass horas">{HORARIOS.map(([a, b]) => (<div key={a}><dt>{a}</dt><dd>{b}</dd></div>))}</dl>
-            <Contato />
           </div>
           <div className="col mapa">
             <iframe title="Mapa da clínica São Camilo" loading="lazy" src={MAPA_EMBED} />

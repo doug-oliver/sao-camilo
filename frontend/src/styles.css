@@ -63,7 +63,7 @@ label{display:grid;gap:4px;font-weight:700;font-size:.92rem}
 input,textarea{font:inherit;padding:.65em .8em;border:1px solid #ffffffd0;border-radius:12px;background:#ffffff80;box-shadow:inset 0 1px 3px #0b3a661f;transition:background .2s}
 input:focus,textarea:focus{background:#ffffffd9}
 .erro{color:#a4262c;margin:0}
-.mapa{display:grid;gap:14px;justify-items:start}
+.mapa{display:grid;gap:14px;justify-items:center}
 .mapa iframe{width:100%;height:min(52vh,420px);border:8px solid #ffffff73;border-radius:24px;box-shadow:inset 0 1px 0 #fff,0 24px 48px -24px #0b3a6677;background:#ffffff59}
 a{color:var(--azul)}
 footer{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px 20px;padding:10px clamp(16px,4vw,48px);font-size:.8rem;line-height:1.45;background:#0b3a66e0;-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);color:#dbe8f2;border-top:1px solid #ffffff33}
@@ -95,6 +95,19 @@ body.arrastando{user-select:none;cursor:grabbing}
 @supports (animation-timeline:view()){
  .foto{animation:entra linear both;animation-timeline:view();animation-range:entry 0% cover 35%}
  @keyframes entra{from{opacity:0;translate:0 60px}}}
+/* Desktop: hero mais compacto para não invadir o círculo da coluna; seções 10% menores; mapa 30% menor */
+@media (min-width:821px){
+ /* largura vai até a borda do círculo (raio = min(36vh,310px)) menos a margem e um respiro */
+ .col.intro{width:clamp(300px,calc(50vw - min(36vh,310px) - 58px),480px);min-width:0}
+ .intro h1{font-size:clamp(2rem,3.1vw,2.9rem)}
+ .intro p{font-size:.95rem}
+ .intro .ctas{gap:10px;margin:1.1rem 0}
+ .intro .btn{font-size:.86rem;padding:.65em .95em;border-radius:10px}
+ .intro .selo{font-size:.85rem}.intro .selo strong{font-size:1.15rem}
+ .col.menor{zoom:.9}
+ .col.mapa{width:min(100%,24vw);min-width:260px}
+ .mapa iframe{height:min(36vh,294px)}
+}
 @media (max-width:1000px){.nav{display:none}}
 @media (max-width:820px){
  .sec,.sec.both,.sec.hero{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:20px;padding-top:90px}
