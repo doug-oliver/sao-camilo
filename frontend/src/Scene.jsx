@@ -10,7 +10,7 @@ export default function Scene() {
     <div className="scene" aria-hidden="true">
       <Canvas dpr={[1, 1.75]} camera={{ position: [0, 0, 10], fov: 35 }}>
         <ambientLight intensity={0.7} />
-        <directionalLight position={[4, 6, 5]} intensity={1.3} />
+        <directionalLight position={[4, 6, 5]} intensity={1.3} color="#fff4e2" />
         <Suspense fallback={null}>
           <Spine progress={progress} />
         </Suspense>

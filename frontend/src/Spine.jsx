@@ -6,6 +6,13 @@ import { MathUtils, Box3, Vector3 } from "three";
 // Altura da coluna na cena. Teste 8, 10, 12 para ficar maior.
 const ALTURA = 4.8;
 
+// Tons multiplicados sobre as texturas do modelo para dar cor de osso.
+// Valores menores escurecem; mais amarelo/laranja deixa o osso mais "quente".
+const TONS = {
+  OssoCortical_PBR: "#fff3dc",
+  DiscoIntervertebral_PBR: "#f5eee4",
+};
+
 const reduced =
   typeof window !== "undefined" &&
   window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -16,6 +23,11 @@ export default function Spine({ progress }) {
   const { scene } = useGLTF("/models/coluna.glb");
 
   const { escala, centro } = useMemo(() => {
+    scene.traverse((o) => {
+      if (!o.isMesh) return;
+      const tom = TONS[o.material?.name];
+      if (tom) o.material.color.set(tom);
+    });
     scene.updateMatrixWorld(true);
     const caixa = new Box3();
     scene.traverse((o) => {

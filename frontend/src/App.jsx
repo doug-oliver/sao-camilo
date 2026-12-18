@@ -134,9 +134,8 @@ export default function App() {
       </main>
 
       <footer>
-        <div><strong>São Camilo Centro Integrado de Reabilitação</strong><br />Rua Inácio Karpinski, 495, Sala 2, Bonsucesso, Guarapuava PR</div>
-        <div><a href="https://www.instagram.com/saocamilo.centro/" target="_blank" rel="noreferrer">@saocamilo.centro</a><br />
-          <a href="https://www.instagram.com/quiropraxia_guarapuava/" target="_blank" rel="noreferrer">@quiropraxia_guarapuava</a></div>
+        <div><strong>São Camilo Centro Integrado de Reabilitação</strong> · Rua Inácio Karpinski, 495, Sala 2, Bonsucesso, Guarapuava PR</div>
+        <div><a href="https://www.instagram.com/saocamilo.centro/" target="_blank" rel="noreferrer">@saocamilo.centro</a> · <a href="https://www.instagram.com/quiropraxia_guarapuava/" target="_blank" rel="noreferrer">@quiropraxia_guarapuava</a></div>
       </footer>
       <a className="flutuante" href={WA} target="_blank" rel="noreferrer">Agendar</a>
     </>
