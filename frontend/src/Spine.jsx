@@ -9,9 +9,11 @@ const ALTURA = 4.8;
 // Tons multiplicados sobre as texturas do modelo para dar cor de osso.
 // Valores menores escurecem; mais amarelo/laranja deixa o osso mais "quente".
 const TONS = {
-  OssoCortical_PBR: "#fff3dc",
-  DiscoIntervertebral_PBR: "#f5eee4",
+  OssoCortical_PBR: "#dcc7a0",
+  DiscoIntervertebral_PBR: "#cfbfa8",
 };
+// Reflexo da luz de estúdio. Abaixo de 1 a cor do osso aparece mais; acima, fica mais branca.
+const REFLEXO = 0.65;
 
 const reduced =
   typeof window !== "undefined" &&
@@ -26,7 +28,10 @@ export default function Spine({ progress }) {
     scene.traverse((o) => {
       if (!o.isMesh) return;
       const tom = TONS[o.material?.name];
-      if (tom) o.material.color.set(tom);
+      if (tom) {
+        o.material.color.set(tom);
+        o.material.envMapIntensity = REFLEXO;
+      }
     });
     scene.updateMatrixWorld(true);
     const caixa = new Box3();

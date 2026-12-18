@@ -14,7 +14,7 @@ export default function Scene() {
         <Suspense fallback={null}>
           <Spine progress={progress} />
         </Suspense>
-        <Environment preset="studio" />
+        <Environment files="/hdri/studio.exr" />
       </Canvas>
     </div>
   );
