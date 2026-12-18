@@ -59,7 +59,6 @@ export default function App() {
   return (
     <>
       <div className="progress" aria-hidden="true" />
-      <div className="blobs" aria-hidden="true"><span /><span /><span /></div>
       <div className="hero-bg" aria-hidden="true" />
       <Scene />
       <header className="top">

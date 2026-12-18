@@ -13,23 +13,13 @@ p{margin:0 0 1em}
 @supports not (animation-timeline:scroll()){.progress{display:none}}
 .scene{position:fixed;inset:var(--nav) 0 0 0;z-index:0;pointer-events:none}
 .scene::before{content:"";position:absolute;left:50%;top:50%;width:min(72vh,620px);aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;
- background:radial-gradient(circle,#ffffffcc 0,#cfe4f3 45%,#2f73b514 70%);border:1.5px solid #2f73b533;box-shadow:0 0 0 22px #2f73b50d,0 0 120px #2f73b533}
+ background:radial-gradient(circle,#ffffff59 0,#cfe4f340 45%,#2f73b50d 70%);border:1.5px solid #2f73b533;box-shadow:0 0 0 22px #2f73b50d,0 0 120px #2f73b533}
 main,.top,footer{position:relative;z-index:1}
-.hero-bg{position:absolute;top:0;left:0;right:0;height:100svh;min-height:620px;z-index:-1;overflow:hidden;pointer-events:none;
- -webkit-mask-image:linear-gradient(#000 62%,transparent);mask-image:linear-gradient(#000 62%,transparent)}
+.hero-bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
 .hero-bg::before{content:"";position:absolute;inset:-6px;
  background:linear-gradient(100deg,rgba(169,206,236,.74) 0%,rgba(226,240,250,.46) 46%,rgba(235,245,232,.65) 100%),
   url("/imagens/sao-camilo-banner-fiel.jpg") center/cover no-repeat;
- filter:blur(2px) brightness(103%) saturate(78%)}
-@supports (animation-timeline:scroll()){
- .hero-bg::before{animation:parallax linear both;animation-timeline:scroll(root);animation-range:0 100vh}
- @keyframes parallax{to{transform:translateY(22vh) scale(1.06)}}}
-.blobs{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-.blobs span{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:deriva 22s ease-in-out infinite alternate}
-.blobs span:nth-child(1){width:42vw;height:42vw;left:-10vw;top:-8vw;background:#2f73b5}
-.blobs span:nth-child(2){width:34vw;height:34vw;right:-8vw;top:30vh;background:#8dc63f;opacity:.4;animation-duration:28s}
-.blobs span:nth-child(3){width:30vw;height:30vw;left:25vw;bottom:-14vw;background:#5fb4e8;animation-duration:34s}
-@keyframes deriva{to{transform:translate(6vw,8vh) scale(1.15)}}
+ filter:blur(.8px) brightness(103%) saturate(78%)}
 .top{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--nav);padding:0 clamp(16px,4vw,48px);background:linear-gradient(180deg,#ffffff8a,#ffffff4d);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid #ffffffb0;box-shadow:0 10px 30px -20px #0b3a6666,inset 0 -1px 0 #2f73b51a}
 .brand{display:flex;align-items:center;gap:8px;font:700 1.05rem "Bricolage Grotesque",sans-serif;color:var(--marinho);text-decoration:none}
 .nav{display:flex;gap:24px}.nav a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:.95rem}.nav a:hover{color:var(--azul)}
