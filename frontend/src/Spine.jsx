@@ -4,7 +4,7 @@ import { useGLTF } from "@react-three/drei";
 import { MathUtils, Box3, Vector3 } from "three";
 
 // Altura da coluna na cena. Teste 8, 10, 12 para ficar maior.
-const ALTURA = 5;
+const ALTURA = 4.8;
 
 const reduced =
   typeof window !== "undefined" &&
