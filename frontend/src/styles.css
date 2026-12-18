@@ -19,7 +19,7 @@ main,.top,footer{position:relative;z-index:1}
 .hero-bg::before{content:"";position:absolute;inset:-6px;
  background:linear-gradient(100deg,rgba(169,206,236,.74) 0%,rgba(226,240,250,.46) 46%,rgba(235,245,232,.65) 100%),
   url("/imagens/sao-camilo-banner-fiel.jpg") center/cover no-repeat;
- filter:blur(.8px) brightness(103%) saturate(78%)}
+ filter:brightness(103%) saturate(78%)}
 .top{position:fixed;top:0;left:0;right:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:16px;height:var(--nav);padding:0 clamp(16px,4vw,48px);background:linear-gradient(180deg,#ffffff8a,#ffffff4d);-webkit-backdrop-filter:blur(22px) saturate(180%);backdrop-filter:blur(22px) saturate(180%);border-bottom:1px solid #ffffffb0;box-shadow:0 10px 30px -20px #0b3a6666,inset 0 -1px 0 #2f73b51a}
 .brand{display:flex;align-items:center;gap:8px;font:700 1.05rem "Bricolage Grotesque",sans-serif;color:var(--marinho);text-decoration:none}
 .nav{display:flex;gap:24px}.nav a{color:var(--tinta);text-decoration:none;font-weight:500;font-size:.95rem}.nav a:hover{color:var(--azul)}
