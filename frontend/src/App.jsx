@@ -1,15 +1,8 @@
-import { lazy, Suspense } from "react";
+import { lazy, Suspense, useEffect } from "react";
 
 // A cena 3D (three.js) fica num arquivo separado: o texto aparece antes e a coluna entra quando carregar
 const Scene = lazy(() => import("./Scene.jsx"));
 import { WA, MAPA_EMBED, MAPA_LINK, GRUPOS, ETAPAS, ESTRUTURA, HORARIOS, FOTOS } from "./data.js";
-
-const Logo = () => (
-  <svg width="28" height="28" viewBox="0 0 34 34" fill="none" strokeWidth="4" strokeLinecap="round" aria-hidden="true">
-    <path d="M13 4H8a4 4 0 0 0-4 4v3h13" stroke="#2f73b5" />
-    <path d="M21 30h5a4 4 0 0 0 4-4v-3H17" stroke="#8dc63f" />
-  </svg>
-);
 
 const WaIcon = () => (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
@@ -19,7 +12,7 @@ const WaIcon = () => (
 
 function Foto({ f, lado }) {
   return (
-    <figure className={"foto " + lado}>
+    <figure className={"foto " + lado} data-revela>
       <div className="foto-moldura">
         <img src={f.src} alt={f.alt} loading="lazy" decoding="async" />
         <figcaption className="glass chip">{f.legenda}</figcaption>
@@ -28,7 +21,27 @@ function Foto({ f, lado }) {
   );
 }
 
+// Revela os elementos marcados com data-revela quando entram na tela durante a rolagem
+function useRevelar() {
+  useEffect(() => {
+    const els = document.querySelectorAll("[data-revela]");
+    const parado = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (parado || !("IntersectionObserver" in window)) {
+      els.forEach((e) => e.classList.add("visivel"));
+      return;
+    }
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("visivel"); io.unobserve(e.target); }
+      });
+    }, { rootMargin: "0px 0px -10% 0px", threshold: 0.12 });
+    els.forEach((e) => io.observe(e));
+    return () => io.disconnect();
+  }, []);
+}
+
 export default function App() {
+  useRevelar();
   return (
     <>
       <div className="progress" aria-hidden="true" />
@@ -37,7 +50,7 @@ export default function App() {
         <Scene />
       </Suspense>
       <header className="top">
-        <a className="brand" href="#inicio"><Logo /><span>São Camilo</span></a>
+        <a className="brand" href="#inicio"><img src="/logo.png" width="30" height="30" alt="" /><span>São Camilo</span></a>
         <nav className="nav" aria-label="Seções">
           <a href="#tratamentos">Tratamentos</a><a href="#atendimento">Atendimento</a><a href="#contato">Contato</a>
         </nav>
@@ -61,22 +74,27 @@ export default function App() {
         <section id="tratamentos" className="sec right">
           <Foto f={FOTOS.tratamentos} lado="esq" />
           <div className="col menor">
-            <h2>O que tratamos</h2>
-            {GRUPOS.map((g) => (
-              <div key={g.t} className={"glass grupo " + g.c}>
-                <h3>{g.t}</h3>
-                <ul>{g.i.map((x) => <li key={x}>{x}</li>)}</ul>
-              </div>
-            ))}
+            <h2 data-revela>O que tratamos</h2>
+            <ol className="trat">
+              {GRUPOS.map((g, i) => (
+                <li key={g.t} className={"trat-linha " + g.c} data-revela style={{ "--i": i + 1 }}>
+                  <span className="trat-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
+                  <div>
+                    <h3>{g.t}</h3>
+                    <ul>{g.i.map((x) => <li key={x}>{x}</li>)}</ul>
+                  </div>
+                </li>
+              ))}
+            </ol>
           </div>
         </section>
 
         <section id="atendimento" className="sec left">
           <div className="col menor">
-            <h2>Do primeiro contato à recuperação</h2>
+            <h2 data-revela>Do primeiro contato à recuperação</h2>
             <ol className="etapas">
               {ETAPAS.map(([t, d], i) => (
-                <li key={t}><span className="n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
+                <li key={t} data-revela style={{ "--i": i + 1 }}><span className="n">{i + 1}</span><div><h3>{t}</h3><p>{d}</p></div></li>
               ))}
             </ol>
           </div>
@@ -86,21 +104,21 @@ export default function App() {
         <section className="sec right">
           <Foto f={FOTOS.estrutura} lado="esq" />
           <div className="col menor">
-            <h2>Um centro integrado de reabilitação</h2>
+            <h2 data-revela>Um centro integrado de reabilitação</h2>
             <div className="estrutura">
-              {ESTRUTURA.map(([t, d]) => (<div key={t} className="glass"><h3>{t}</h3><p>{d}</p></div>))}
+              {ESTRUTURA.map(([t, d], i) => (<div key={t} className="glass" data-revela style={{ "--i": i + 1 }}><h3>{t}</h3><p>{d}</p></div>))}
             </div>
           </div>
         </section>
 
         <section id="contato" className="sec both">
           <div className="col menor">
-            <h2>Venha nos visitar</h2>
-            <p>Rua Inácio Karpinski, 495, Sala 2<br />Bonsucesso, Guarapuava PR, 85055-050</p>
-            <p><a href="tel:+5542991315802">(42) 99131-5802</a></p>
-            <dl className="glass horas">{HORARIOS.map(([a, b]) => (<div key={a}><dt>{a}</dt><dd>{b}</dd></div>))}</dl>
+            <h2 data-revela>Venha nos visitar</h2>
+            <p data-revela style={{ "--i": 1 }}>Rua Inácio Karpinski, 495, Sala 2<br />Bonsucesso, Guarapuava PR, 85055-050</p>
+            <p data-revela style={{ "--i": 2 }}><a href="tel:+5542991315802">(42) 99131-5802</a></p>
+            <dl className="glass horas" data-revela style={{ "--i": 3 }}>{HORARIOS.map(([a, b]) => (<div key={a}><dt>{a}</dt><dd>{b}</dd></div>))}</dl>
           </div>
-          <div className="col mapa">
+          <div className="col mapa" data-revela style={{ "--i": 2 }}>
             <iframe title="Mapa da clínica São Camilo" loading="lazy" src={MAPA_EMBED} />
             <a className="btn ghost" href={MAPA_LINK} target="_blank" rel="noreferrer">Abrir rota no Google Maps</a>
           </div>
