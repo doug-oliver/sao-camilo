@@ -46,17 +46,24 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .intro>*{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}.intro>:nth-child(2){animation-delay:.12s}.intro>:nth-child(3){animation-delay:.24s}.intro>:nth-child(4){animation-delay:.36s}
 @keyframes sobe{from{opacity:0;transform:translateY(24px)}}
 .horas{margin:0 0 4px;display:grid;gap:4px;max-width:340px}.horas div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}.horas dt{font-weight:700}.horas dd{margin:0}
-/* O que tratamos: lista editorial (numeração vazada, linhas finas, itens separados por barra) */
-.trat{list-style:none;margin:0;padding:6px 22px;background:#fbfaf6e0;border-radius:6px;border-top:3px solid var(--marinho);
- -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-.trat-linha{display:grid;grid-template-columns:3.4rem 1fr;gap:0 12px;align-items:baseline;padding:16px 0}
-.trat-linha+.trat-linha{border-top:1px solid #0b3a6626}
-.trat-num{--cor:var(--azul);font:700 2rem/1 "Bricolage Grotesque",sans-serif;color:transparent;-webkit-text-stroke:1.3px var(--cor);transition:color .3s}
-.trat-linha.verde .trat-num{--cor:var(--verde-esc)}.trat-linha.marinho .trat-num{--cor:var(--marinho)}
-.trat-linha:hover .trat-num{color:var(--cor)}
-.trat h3{font-size:1.15rem;margin:0 0 .25em;color:var(--marinho)}
-.trat ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;font-size:.95rem;line-height:1.6;color:#3d566d}
-.trat ul li:not(:last-child)::after{content:"/";margin:0 .5em;color:#a9bccd}
+/* O que tratamos: seletor em abas + painel do grupo escolhido */
+.trat{--cor:var(--azul)}
+.azul{--cor:var(--azul)}.verde{--cor:var(--verde-esc)}.marinho{--cor:var(--marinho)}
+.abas{display:flex;gap:4px;padding:5px;border-radius:999px;background:#ffffff66;border:1px solid #ffffffc0;
+ -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:inset 0 1px 2px #0b3a661a}
+.aba{flex:1;border:0;background:none;cursor:pointer;padding:.6em 1em;border-radius:999px;font:700 .92rem Manrope,sans-serif;color:#4a6378;
+ transition:background .25s,color .25s,box-shadow .25s}
+.aba:hover{color:var(--cor)}
+.aba[aria-selected="true"]{background:#fff;color:var(--cor);box-shadow:0 6px 16px -8px #0b3a6680,inset 0 -2px 0 var(--cor)}
+.painel{margin-top:12px;padding:20px 24px 14px;border-radius:22px;background:#ffffffc4;border:1px solid #ffffffd9;
+ -webkit-backdrop-filter:blur(16px) saturate(160%);backdrop-filter:blur(16px) saturate(160%);box-shadow:0 24px 44px -26px #0b3a6680;
+ animation:troca .45s cubic-bezier(.2,.7,.2,1) both}
+@keyframes troca{from{opacity:0;translate:0 10px}}
+.painel h3{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin:0 0 8px;color:var(--cor);font-size:1.25rem}
+.painel h3 span{font:500 .8rem Manrope,sans-serif;color:#6b8296;white-space:nowrap}
+.painel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22px}
+.painel li{display:flex;align-items:center;gap:10px;padding:.55em 0;border-top:1px solid #0b3a661a;font-size:.98rem;color:var(--tinta)}
+.painel li::before{content:"";flex:none;width:14px;height:2px;border-radius:2px;background:var(--cor)}
 .etapas{list-style:none;margin:0;padding:0;position:relative}
 .etapas::before{content:"";position:absolute;left:21px;top:20px;bottom:20px;width:3px;background:linear-gradient(var(--azul),var(--verde));border-radius:3px}
 .etapas li{position:relative;display:flex;gap:16px;margin-bottom:18px}
@@ -122,5 +129,5 @@ body.arrastando{user-select:none;cursor:grabbing}
  .sec,.sec.both,.sec.hero{flex-direction:column;justify-content:flex-end;align-items:stretch;gap:20px;padding-top:90px}
  .col{width:100%;background:#eef5facf;padding:16px;border-radius:18px;backdrop-filter:blur(8px)}
  .scene{opacity:.5}
- .trat{padding:4px 16px}.trat-linha{grid-template-columns:2.5rem 1fr;gap:0 8px}.trat-num{font-size:1.6rem}
+ .painel{padding:16px 16px 10px}.painel ul{grid-template-columns:1fr}.aba{padding:.6em .5em;font-size:.86rem}
  .foto,.foto.esq,.foto.dir{order:2;width:100%;rotate:0deg}.foto img{aspect-ratio:16/10}}

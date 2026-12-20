@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { lazy, Suspense, useEffect, useState } from "react";
 
 // A cena 3D (three.js) fica num arquivo separado: o texto aparece antes e a coluna entra quando carregar
 const Scene = lazy(() => import("./Scene.jsx"));
@@ -18,6 +18,36 @@ function Foto({ f, lado }) {
         <figcaption className="glass chip">{f.legenda}</figcaption>
       </div>
     </figure>
+  );
+}
+
+// O que tratamos: abas por grupo; o painel mostra só os tratamentos do grupo escolhido
+function Tratamentos() {
+  const [ativo, setAtivo] = useState(0);
+  const teclas = (e) => {
+    const passo = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+    if (!passo) return;
+    const n = (ativo + passo + GRUPOS.length) % GRUPOS.length;
+    setAtivo(n);
+    document.getElementById("aba-" + n)?.focus();
+  };
+  return (
+    <div className="trat" data-revela style={{ "--i": 1 }}>
+      <div className="abas" role="tablist" aria-label="Grupos de tratamento" onKeyDown={teclas}>
+        {GRUPOS.map((x, i) => (
+          <button key={x.t} id={"aba-" + i} role="tab" type="button" className={"aba " + x.c}
+            aria-selected={i === ativo} aria-controls={"painel-" + i} tabIndex={i === ativo ? 0 : -1}
+            onClick={() => setAtivo(i)}>{x.curto}</button>
+        ))}
+      </div>
+      {/* Os três painéis ficam na página (o Google lê todos); só o ativo aparece */}
+      {GRUPOS.map((g, i) => (
+        <div key={g.t} id={"painel-" + i} role="tabpanel" aria-labelledby={"aba-" + i} className={"painel " + g.c} hidden={i !== ativo}>
+          <h3>{g.t}<span>{g.i.length} tratamentos</span></h3>
+          <ul>{g.i.map((x) => <li key={x}>{x}</li>)}</ul>
+        </div>
+      ))}
+    </div>
   );
 }
 
@@ -75,17 +105,7 @@ export default function App() {
           <Foto f={FOTOS.tratamentos} lado="esq" />
           <div className="col menor">
             <h2 data-revela>O que tratamos</h2>
-            <ol className="trat">
-              {GRUPOS.map((g, i) => (
-                <li key={g.t} className={"trat-linha " + g.c} data-revela style={{ "--i": i + 1 }}>
-                  <span className="trat-num" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
-                  <div>
-                    <h3>{g.t}</h3>
-                    <ul>{g.i.map((x) => <li key={x}>{x}</li>)}</ul>
-                  </div>
-                </li>
-              ))}
-            </ol>
+            <Tratamentos />
           </div>
         </section>
 

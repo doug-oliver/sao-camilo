@@ -2,9 +2,9 @@ export const WA = "https://wa.me/5542991315802";
 export const MAPA_EMBED = "https://www.google.com/maps?q=Rua%20In%C3%A1cio%20Karpinski%20495%20Guarapuava&output=embed";
 export const MAPA_LINK = "https://www.google.com/maps/search/?api=1&query=Rua+In%C3%A1cio+Karpinski+495+Guarapuava";
 export const GRUPOS = [
-  { t: "Coluna", c: "azul", i: ["Quiropraxia", "Tração vertebral", "Flexo-distração", "Liberação miofascial"] },
-  { t: "Reabilitação", c: "verde", i: ["Fisioterapia ortopédica", "Fisioterapia desportiva", "Agulhamento", "Terapia neural", "Terapias injetáveis"] },
-  { t: "Movimento e recuperação", c: "marinho", i: ["Pilates de solo e aparelhos", "Sauna recovery", "Drenagem linfática", "Massagem com pedras quentes"] },
+  { t: "Coluna", curto: "Coluna", c: "azul", i: ["Quiropraxia", "Tração vertebral", "Flexo-distração", "Liberação miofascial"] },
+  { t: "Reabilitação", curto: "Reabilitação", c: "verde", i: ["Fisioterapia ortopédica", "Fisioterapia desportiva", "Agulhamento", "Terapia neural", "Terapias injetáveis"] },
+  { t: "Movimento e recuperação", curto: "Movimento", c: "marinho", i: ["Pilates de solo e aparelhos", "Sauna recovery", "Drenagem linfática", "Massagem com pedras quentes"] },
 ];
 export const ETAPAS = [
   ["Avaliação", "Entendemos a sua dor, o seu histórico e como está a sua coluna."],
